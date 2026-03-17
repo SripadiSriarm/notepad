@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Notepad</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        textarea {
+            width: 80%;
+            height: 200px;
+            margin: 10px;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🔐 Secure Notepad</h2>
+
+    <input type="password" id="password" placeholder="Enter Password"><br>
+
+    <textarea id="note" placeholder="Write your text here..."></textarea><br>
+
+    <button onclick="saveNote()">Save</button>
+    <button onclick="loadNote()">Load</button>
+
+    <p id="status"></p>
+
+    <script>
+        function saveNote() {
+            let pass = document.getElementById("password").value;
+            let text = document.getElementById("note").value;
+
+            if (!pass) {
+                alert("Enter password!");
+                return;
+            }
+
+            localStorage.setItem("note_" + pass, text);
+            document.getElementById("status").innerText = "Saved successfully!";
+        }
+
+        function loadNote() {
+            let pass = document.getElementById("password").value;
+
+            let saved = localStorage.getItem("note_" + pass);
+
+            if (saved === null) {
+                document.getElementById("status").innerText = "Wrong password or no data!";
+            } else {
+                document.getElementById("note").value = saved;
+                document.getElementById("status").innerText = "Loaded successfully!";
+            }
+        }
+    </script>
+
+</body>
+</html>
